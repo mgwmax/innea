@@ -18,16 +18,14 @@
 .hero__ariane a { transition: opacity .25s; }
 .hero__ariane a:hover { opacity: .7; }
 .hero__ariane-sep { margin: 0 .6em 0 .9em; }
-/* Encart « Prochaines ouvertures » (showroom, Figma 8504:1036) : fond Encre 55 % flouté pour rester lisible sur la photo */
+/* Encart « Prochaines ouvertures » (showroom, Figma 8504:1036) : fond Encre 70 % légèrement flouté pour rester lisible sur la photo */
 .hero__ouvertures { width: 400px; max-width: 100%; padding: 28px 32px 20px; display: flex; flex-direction: column; gap: 20px;
-  background: rgb(43 41 38 / .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.hero__ouvertures-titre { display: flex; align-items: center; gap: 16px; }
-.hero__ouvertures-trait { width: 24px; height: 1px; background: currentColor; }
+  background: rgb(43 41 38 / .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .hero__ouvertures ul { list-style: none; margin: 0; padding: 0; }
 .hero__ouvertures li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0;
-  border-bottom: 1px solid rgb(255 255 255 / .35); }
-.hero__ouvertures li:first-child { border-top: 1px solid rgb(255 255 255 / .35); }
-.hero__ouvertures .t-texte-s { opacity: .85; white-space: nowrap; }
+  border-bottom: 1px solid var(--innea-blanc); }
+.hero__ouvertures li:first-child { border-top: 1px solid var(--innea-blanc); }
+.hero__ouvertures .t-texte-s { white-space: nowrap; }
 .indicator { display: flex; align-items: center; gap: 14px; }
 .indicator button { all: unset; cursor: pointer; width: 36px; height: 1px; padding: 8px 0; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; opacity: .35; transition: opacity .3s; }
 .indicator button[aria-current="true"], .indicator button:hover { opacity: 1; }

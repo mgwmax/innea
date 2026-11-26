@@ -1,7 +1,7 @@
 {#
-  Texte et photo (page Showroom, présentation) : texte sur 416px à gauche, photo à droite sur la largeur restante.
+  Texte et photo (page Showroom, présentation) : texte sur 384px à gauche, photo à droite sur la largeur restante.
   Usage : {% from "sections/texte-photo.njk" import textePhoto %}
-          {{ textePhoto({ label, titre, texte: "…" | ["paragraphe", "paragraphe"], image, alt, ratio: "832/446" }) }}
+          {{ textePhoto({ label, titre, texte: "…" | ["paragraphe", "paragraphe"], image, alt, ratio: "864/446" }) }}
 #}
 {% macro textePhoto(s) %}
 <section class="texte-photo">

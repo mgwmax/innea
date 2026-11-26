@@ -1,7 +1,8 @@
-/* Texte et photo (Showroom) : texte 416px à gauche, photo à droite, centrés verticalement */
-.texte-photo { padding: 140px var(--section-x) 64px; }
+/* Texte et photo (Showroom, Figma 8293:1612) : texte 384px à gauche, photo à droite, centrés verticalement.
+   Pas de marge basse : la mosaïque qui suit porte l'espace de 160px. */
+.texte-photo { padding: 160px var(--section-x) 0; }
 .texte-photo .container { display: flex; align-items: center; gap: 64px; }
-.texte-photo__texte { width: 416px; flex: none; display: flex; flex-direction: column; gap: 28px; }
+.texte-photo__texte { width: 384px; flex: none; display: flex; flex-direction: column; gap: 28px; }
 .texte-photo__paragraphes { opacity: .8; }
 .texte-photo__paragraphes p + p { margin-top: 1.6em; }
 .texte-photo__photo { flex: 1 1 0; min-width: 0; object-fit: cover; }

@@ -53,7 +53,7 @@
       {% endif %}
       {% if h.ouvertures and h.ouvertures.dates and h.ouvertures.dates | length %}
       <div class="hero__ouvertures">
-        <p class="hero__ouvertures-titre t-label"><span class="hero__ouvertures-trait" aria-hidden="true"></span>{{ h.ouvertures.titre or "Prochaines ouvertures" }}</p>
+        <p class="t-label">{{ h.ouvertures.titre or "Prochaines ouvertures" }}</p>
         <ul>
           {% for d in h.ouvertures.dates %}
           <li><span class="t-titre-xs">{{ d.jour }}</span>{% if d.horaire %}<span class="t-texte-s">{{ d.horaire }}</span>{% endif %}</li>
