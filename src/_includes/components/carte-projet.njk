@@ -10,6 +10,7 @@
           {{ carteProjet({ titre, categorie, lieu, image, alt, slug, format }) }}
           {{ carteProjet(p, "carre") }}   → le 2e paramètre impose le format (sinon p.format, sinon paysage)
   Lien : p.url si fourni, sinon la fiche /projets/<slug>/.
+  Survol (souris uniquement) : « Découvrir » centré sur la photo.
 #}
 {% macro carteProjet(p, format) %}
 {% set f = format or p.format or "paysage" %}
@@ -19,7 +20,7 @@
 {% else %}{% set libelles = [p.titre] %}{% endif %}
 <a href="{{ url }}" class="card card--{{ f }}"{% if p.categorie %} data-categorie="{{ p.categorie | slugify }}"{% endif %} data-reveal="carte"
    {%- if p.titre and libelles[0] != p.titre %} aria-label="{{ p.titre }} — {{ libelles | join(', ') }}"{% endif %}>
-  <div class="card__frame"><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"></div>
+  <div class="card__frame"><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"><span class="card__survol" aria-hidden="true">Découvrir</span></div>
   <p class="card__caption t-label taupe">
     {% for l in libelles %}{% if not loop.first %}<span class="card__sep" aria-hidden="true"></span>{% endif %}<span>{{ l }}</span>{% endfor %}
   </p>

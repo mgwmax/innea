@@ -8,6 +8,3 @@
   .texte-legal { padding-bottom: var(--section-y); }
   .texte-legal__colonne { gap: 40px; }
 }
-@media (max-width: 640px) {
-  .texte-legal__rubrique .t-titre-m { font-size: 26px; }
-}

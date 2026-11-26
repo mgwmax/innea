@@ -8,7 +8,10 @@
                diapositives: [{ image, alt, legende }],
                masque: "photo",                           → dégradé noir simple (sinon voile + dégradés chauds haut et bas)
                legendes: "numerotees",                    → légendes en Label, préfixées « 01 — » (accueil) ; sinon Légende italique
-               filAriane: [{ texte, url }, { texte }]     → fil d'Ariane en haut à gauche (optionnel)
+               filAriane: [{ texte, url }, { texte }],    → fil d'Ariane en haut à gauche (optionnel)
+               ouvertures: { titre, dates: [{ jour, horaire }] }  → encart des prochaines ouvertures en bas à droite (showroom) ;
+                                                                     masqué si dates est vide ou absent
+
           }) }}
 #}
 {% macro hero(h) %}
@@ -48,12 +51,24 @@
         <span>{{ total | pad }}</span>
       </div>
       {% endif %}
+      {% if h.ouvertures and h.ouvertures.dates and h.ouvertures.dates | length %}
+      <div class="hero__ouvertures">
+        <p class="hero__ouvertures-titre t-label"><span class="hero__ouvertures-trait" aria-hidden="true"></span>{{ h.ouvertures.titre or "Prochaines ouvertures" }}</p>
+        <ul>
+          {% for d in h.ouvertures.dates %}
+          <li><span class="t-titre-xs">{{ d.jour }}</span>{% if d.horaire %}<span class="t-texte-s">{{ d.horaire }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
       {% set numerotees = h.legendes == "numerotees" %}
+      {% if total > 1 or h.diapositives[0].legende %}
       <div class="hero__legendes {{ 't-label' if numerotees else 't-legende' }}"{% if total > 1 %} aria-live="polite"{% endif %}>
         {% for d in h.diapositives %}
         <p{% if loop.first %} class="is-active"{% else %} aria-hidden="true"{% endif %}>{% if numerotees %}{{ loop.index | pad }} — {% endif %}{{ d.legende }}</p>
         {% endfor %}
       </div>
+      {% endif %}
     </div>
   </div>
 </section>

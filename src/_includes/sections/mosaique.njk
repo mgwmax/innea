@@ -3,7 +3,7 @@
   Les catégories sont définies une fois (2e paramètre) et référencées par leur clé.
   Usage : {% from "sections/mosaique.njk" import mosaique %}
           {{ mosaique({
-               nom: "Mosaïque",                         → libellé de la variante (aria-label), utile tant que le choix n'est pas fait
+               nom: "Mosaïque",                         → optionnel : libellé de la section (aria-label « Sélection — nom »)
                colonnes: [416, 416, 416],                → largeurs relatives des colonnes
                intro: { label, titre: [lignes…], texte },
                carte: { titre, bouton: { texte, url }, mention },

@@ -6,31 +6,31 @@
 {% set titreContact = blocContact.titre if (blocContact and blocContact.titre) else c.titre %}
 <section class="contact" id="contact">
   <div class="container">
-    <h2 class="t-display-xl" data-reveal="titre">{{ titreContact | lignes | safe }}</h2>
+    <h2 class="t-display-l" data-reveal="titre">{{ titreContact | lignes | safe }}</h2>
     <div class="coords">
       <div class="coord" data-reveal="texte">
         <p class="t-label taupe">Écrire</p>
-        <a class="t-titre-s" href="mailto:{{ c.email }}">{{ c.email }}</a>
+        <a class="t-titre-xs" href="mailto:{{ c.email }}">{{ c.email }}</a>
       </div>
       <div class="coord" data-reveal="texte">
         <p class="t-label taupe">Appeler</p>
-        <p class="t-titre-s tel">
+        <p class="t-titre-xs tel">
           {% for t in c.telephones %}<a href="tel:{{ t.numero | replace(' ', '') }}"><span>{{ t.nom }}</span>{{ t.numero }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}
         </p>
       </div>
       {% if c.bureau %}
       <div class="coord" data-reveal="texte">
         <p class="t-label taupe">Bureau</p>
-        <p class="t-titre-s">{{ c.bureau | lignes | safe }}</p>
+        <p class="t-titre-xs">{{ c.bureau | lignes | safe }}</p>
       </div>
       {% endif %}
       <div class="coord" data-reveal="texte">
         <p class="t-label taupe">Showroom</p>
-        <p class="t-titre-s">{{ c.showroom | lignes | safe }}</p>
+        <p class="t-titre-xs">{{ c.showroom | lignes | safe }}</p>
       </div>
       <div class="coord" data-reveal="texte">
         <p class="t-label taupe">Suivre</p>
-        <p class="t-titre-s">{% for r in c.reseaux %}<a href="{{ r.url }}">{{ r.nom }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+        <p class="t-titre-xs">{% for r in c.reseaux %}<a href="{{ r.url }}">{{ r.nom }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
       </div>
     </div>
   </div>

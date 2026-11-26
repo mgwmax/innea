@@ -10,6 +10,14 @@ hero:
   masque: photo
   diapositives:
     - { image: /assets/photos/showroom-objets.webp, alt: "Le showroom INNEA : canapé, table et étagères d’objets" }
+  # Prochaines dates d'ouverture, en encart sur la photo (Figma 8504:1036).
+  # Pour masquer l'encart : vider la liste (dates: []) ou supprimer ces lignes.
+  ouvertures:
+    titre: Prochaines ouvertures
+    dates:
+      - { jour: Samedi 5 décembre, horaire: 10 h – 17 h }
+      - { jour: Samedi 12 décembre, horaire: 10 h – 17 h }
+      - { jour: Dimanche 20 décembre, horaire: 14 h – 18 h }
 
 presentation:
   label: Showroom
@@ -21,80 +29,37 @@ presentation:
   alt: L’espace du showroom, table de travail et étagères
   ratio: "832/446"
 
-liste:
-  label: À découvrir au showroom
-  liste: [Objets de décoration, Pièces chinées, Échantillons de matières, Catalogues et inspirations, Conseils personnalisés]
-  bouton: { texte: Prendre rendez-vous, url: "#contact" }
-  mention: Visite du showroom sur rendez-vous
-  photos:
-    - { image: /assets/photos/showroom-livres.webp, alt: "Livres de décoration et vase blanc sur une étagère" }
-    - { image: /assets/photos/showroom-paniers.webp, alt: "Étagères de textiles, paniers tressés et assiettes murales" }
-
-# Catégories de la sélection, communes aux quatre variantes de mosaïque
+# Catégories de la sélection (référencées par leur clé dans la mosaïque)
 categories:
   art: { nom: Art de la table, image: /assets/photos/categorie-art-de-la-table.webp, alt: "Assiettes et bols en céramique" }
   bain: { nom: Bain, image: /assets/photos/categorie-bain.webp, alt: "Serviettes, savons et flacons" }
   bougies: { nom: Bougies & senteurs, image: /assets/photos/categorie-bougies.webp, alt: "Bougies parfumées et diffuseur" }
+  chinees: { nom: Pièces chinées, image: /assets/photos/categorie-pieces-chinees.webp, alt: "Chaises Eames en fibre noire, grise et blanche" }
   livres: { nom: Livres, image: /assets/photos/categorie-livres.webp, alt: "Livres de décoration et bougie" }
   tapis: { nom: Tapis, image: /assets/photos/categorie-tapis.webp, alt: "Tapis tissés roulés" }
   textiles: { nom: Textiles, image: /assets/photos/categorie-textiles.webp, alt: "Plaids pliés sur une chaise en bois" }
   vases: { nom: Vases & bougeoirs, image: /assets/photos/categorie-vases.webp, alt: "Vase noir, bougeoirs en verre et branches" }
 
-# Sélection : quatre variantes, toutes affichées en attendant le choix — supprimer celles qui ne sont pas retenues
-selectionCommun: &commun
+# Sélection : mosaïque « carrés » retenue par le client (Figma 8311:1359)
+selection:
   intro: { label: À découvrir au showroom, titre: ["Objets &", "inspirations."], texte: "Une sélection de pièces, de matières et de textures choisies avec soin pour créer des intérieurs singuliers." }
-  carte: { titre: Venez voir et toucher les matières., bouton: { texte: Prendre rendez-vous, url: "#contact" }, mention: Visite du showroom sur rendez-vous }
-
-selections:
-  - <<: *commun
-    nom: "Mosaïque (variante 1)"
-    contenu:
-      - items: [{ type: intro, ratio: "416/349" }, { cat: bougies, ratio: "416/520" }, { cat: vases, ratio: "1" }]
-      - items: [{ cat: art, ratio: "1" }, { cat: livres, ratio: "416/312" }, { cat: textiles, ratio: "416/520" }]
-      - items: [{ cat: bain, ratio: "416/312" }, { cat: tapis, ratio: "416/520" }, { type: carte, ratio: "1" }]
-  - <<: *commun
-    nom: "Mosaïque numérotée (variante 4)"
-    colonnes: [376, 504, 368]
-    contenu:
-      - espace: 126
-        items: [{ type: intro }, { cat: bougies, ratio: "376/475", numero: 3 }]
-      - espace: 39
-        items:
-          - { cat: art, ratio: "504/360", numero: 1 }
-          - { cat: livres, ratio: "504/220", numero: 4 }
-          - { type: groupe, items: [{ cat: textiles, ratio: "236/178", numero: 6 }, { cat: vases, ratio: "236/178", numero: 7 }] }
-      - espace: 46
-        items: [{ cat: bain, ratio: "368/304", numero: 2 }, { cat: tapis, ratio: "368/380", numero: 5 }, { type: rdv }]
-  - <<: *commun
-    nom: "Mosaïque carrés (variante 2)"
-    contenu:
-      - items: [{ type: intro, ratio: "416/453" }, { cat: bougies, ratio: "1" }, { cat: vases, ratio: "1" }]
-      - items: [{ cat: art, ratio: "1" }, { cat: livres, ratio: "1" }, { cat: textiles, ratio: "1" }]
-      - items: [{ cat: bain, ratio: "1" }, { cat: tapis, ratio: "1" }, { type: carte, ratio: "1" }]
-  - <<: *commun
-    nom: "Mosaïque portraits (variante 3)"
-    contenu:
-      - items: [{ type: intro, ratio: "416/557" }, { cat: bougies, ratio: "416/520" }, { cat: vases, ratio: "416/520" }]
-      - items: [{ cat: art, ratio: "416/520" }, { cat: livres, ratio: "416/520" }, { cat: textiles, ratio: "416/520" }]
-      - items: [{ cat: bain, ratio: "416/520" }, { cat: tapis, ratio: "416/520" }, { type: carte, ratio: "416/520" }]
+  contenu:
+    - items: [{ type: intro, ratio: "416/453" }, { cat: bougies, ratio: "1" }, { cat: vases, ratio: "1" }]
+    - items: [{ cat: art, ratio: "1" }, { cat: livres, ratio: "1" }, { cat: textiles, ratio: "1" }]
+    - items: [{ cat: bain, ratio: "1" }, { cat: tapis, ratio: "1" }, { cat: chinees, ratio: "1" }]
 
 # Respiration masquée (pour la réafficher : décommenter ces lignes et l'appel en bas de page)
 # respiration:
 #   image: /assets/photos/showroom-innea.webp
 #   alt: Le showroom INNEA, table de travail et étagères d’objets
 #   position: "50% 54%"
-
-blocContact:
-  titre: Prenez rendez-vous.
 ---
 {% from "sections/hero.njk" import hero as heroSection %}
 {% from "sections/texte-photo.njk" import textePhoto %}
-{% from "sections/categories.njk" import categories as categoriesSection %}
 {% from "sections/mosaique.njk" import mosaique %}
 {% from "sections/respiration.njk" import respiration as respirationSection %}
 
 {{ heroSection(hero) }}
 {{ textePhoto(presentation) }}
-{{ categoriesSection(liste) }}
-{% for sel in selections %}{{ mosaique(sel, categories) }}{% endfor %}
+{{ mosaique(selection, categories) }}
 {# {{ respirationSection(respiration) }} #}

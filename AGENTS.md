@@ -115,7 +115,7 @@ There are no tests and no linter. Verify changes visually (see "Verifying change
   - When `<main>` doesn't start with a `.hero`, it gets top padding equal to the header height (88px, or 64px on mobile) so content isn't hidden under the fixed header. See `sections/header.css`.
 - **Intro de page:** opens inner pages, under the Toile header. Label on the left; a thin title (two lines at most) and optional text on the right.
 - **Homepage, design update of October 2026:** the homepage was re-synced with Figma node `8036:12`.
-  - The Figma text styles changed: Display XL is now 60px and Titre L 40px. They are updated globally in `typographie.css`.
+  - The Figma text styles changed again in November 2026: Display XL 56px, Display L 48px, Titre L 32px, Titre M 24px, plus a new Titre XS (18px, `.t-titre-xs`) used for the contact-block details. They are updated globally in `typographie.css`.
   - The hero uses `legendes: "numerotees"`, with labels in the form « 01 — Attique à la montagne ».
   - The homepage Projets section has its own list in `index.njk` (`projets.projets`), separate from `realisations.json`. Its rows pair `paysage` with `etroit` cards (464×560), with no offset.
   - Démarche uses `variante: "large"` plus a `complement` block (Honoraires). Steps accept multi-line `texte` and a bold `fort` sentence.
@@ -139,12 +139,14 @@ There are no tests and no linter. Verify changes visually (see "Verifying change
   4. « Autres projets »: `deux-projets` with a top rule (`filet: true`) and a « Tous les projets » link, showing the next two projects in the list (wrapping round).
 - **Studio, design update of October 2026** (Figma `8040:210`): intro, `equipe` with a single photo (`portraits` with one entry; options `ratio` for the frame, `cadrage` or `position` for the crop), `valeurs` with `numerote: false`, a `respiration` without caption (`position` sets the crop), then two `savoir-faire` grids (« Notre regard. » with `carre`, « Des idées posées sur le papier. » with `filet` and `numerote`).
   - The couple photo is a square image supplied by the client (`nathalie-christophe-carre.webp`), shown in the 640px square with the Sable colour-burn overlay (sepia tone).
-- **Showroom, design update of October 2026** (Figma `8041:262`): hero, `texte-photo` (text + photo), `categories` (photo | list and rendez-vous button | photo), the « Sélection » mosaics, a `respiration`, then the contact block titled « Prenez rendez-vous. ».
-  - **The Figma page has four alternative « Sélection · mosaïque » layouts, and all four are on the page on purpose: the client will pick one later.** Each is one entry of `selections` in `showroom.njk`. They share their texts through the YAML anchor `selectionCommun` (`<<: *commun`) and the categories through the `categories` map. To keep only one, delete the other entries.
+- **Showroom, design update of October 2026** (Figma `8041:262`): hero, `texte-photo` (text + photo), the « Sélection » mosaic, then the default contact block (« Parlons de votre projet. »). The `respiration` is hidden in Figma and commented out in `showroom.njk`.
+  - **November 2026:** the client chose the « Sélection · mosaïque · carrés » layout (Figma `8311:1359`: three columns of square category photos, intro top left, Sable card « Venez voir et toucher les matières. » bottom right). The other three variants were removed. It is the `selection` object in `showroom.njk`; the categories live in the `categories` map.
   - `sections/mosaique.njk` takes `colonnes` (relative widths), `contenu` (one list of items per column, with `espace` between them) and items of type `intro`, `carte` (Sable card with button), `rdv` (button without card), `groupe` (two categories side by side) or a category (`cat`, `ratio`, optional `numero`). At 900px and below each column becomes a 2-column grid (1 column at 640px); intros and groups span the full width.
-  - Its buttons use the new `bouton-contour` component (a bordered button, used only on the showroom page as in the design), and its photos the `carte-categorie` component.
+  - **26 November 2026 (client feedback):** the « Prendre rendez-vous » buttons are gone from the whole page; the `categories` section (photo | « À découvrir au showroom » list | photo) is removed from the page (the macro is kept); the mosaic's Sable card is replaced by a « Pièces chinées » category (`categorie-pieces-chinees.webp`, Eames chairs supplied by the client at only 508px wide).
+  - The hero shows a « Prochaines ouvertures » box bottom right (`hero.ouvertures` in `showroom.njk`: `titre` and `dates: [{ jour, horaire }]`). An empty or missing `dates` list hides it. The client edits these dates; the current ones are placeholders.
+  - Its photos use the `carte-categorie` component. The `carte` and `rdv` mosaic items and the `bouton-contour` component are no longer used by the page but are kept.
 - **Contact page** (Figma `8041:8037`): the Bureau and Showroom addresses sit side by side; the photo below uses `masque: "photo"` without caption.
-- **Sections and components no longer used by any page** (kept in case they come back): `grille-projets` + `filtre` + `js/components/grille-projets.js` (old projects grid, whose cycle is also written in the `rangeesProjets` filter), `avant-apres`, `projet-suivant`, `infos-pratiques`, the `intro-de-page` variant `suite`.
+- **Sections and components no longer used by any page** (kept in case they come back): `grille-projets` + `filtre` + `js/components/grille-projets.js` (old projects grid, whose cycle is also written in the `rangeesProjets` filter), `avant-apres`, `projet-suivant`, `infos-pratiques`, `categories`, `bouton-contour`, the `intro-de-page` variant `suite`.
 - **Bouton lien** has a white tone for use over photos (class `btn-link--blanc`) and a `span` mode for use inside a parent link: `boutonLien(texte, false, "btn-link--blanc", "span")`.
 - **Reused sections with variants:**
   - `demarche` with `variante: "compacte"` (Studio): intro 416px wide, steps 832px wide.
@@ -152,7 +154,7 @@ There are no tests and no linter. Verify changes visually (see "Verifying change
   - `valeurs` with `numerote: false` hides the numbers.
   - `respiration` with `position` (object-position of the photo). `legende` is optional; without it (and without `masque`) there is no gradient.
 - **Navigation:** Projets → `/projets/`, Studio → `/studio/`, Showroom → `/showroom/`, Contact → `/contact/`. The footer links go to `/mentions-legales/` and `/confidentialite/`. A nav item is marked `aria-current` when the page URL starts with its URL, so project pages mark "Projets" as current.
-- **Contact block title per page:** the title defaults to `site.contact.titre` (« Parlons de votre intérieur. »). A page can override it in its front matter with `blocContact: { titre: … }`, as a string or as an array of lines. The showroom page uses « Prenez rendez-vous. ».
+- **Contact block title per page:** the title defaults to `site.contact.titre` (« Parlons de votre intérieur. »). A page can override it in its front matter with `blocContact: { titre: … }`, as a string or as an array of lines.
 - **Pages without the contact block:** the contact and legal pages set `contact: false` in their front matter. The contact page is itself the contact block, and the legal pages follow the design, which goes straight to the footer.
 - **Contact page:** `sections/contact-formulaire.njk` reads the contact details from `site.contact`. The form uses the `champ` component and `js/components/formulaire-contact.js`.
   - It validates on submit: name and a valid e-mail are required, as is the consent checkbox. Errors only show after a first attempt.
@@ -172,7 +174,6 @@ There are no tests and no linter. Verify changes visually (see "Verifying change
 - The legal texts are placeholders in square brackets. The Confidentialité structure is a suggestion based on the Swiss data-protection law (nLPD) and needs review. It mentions Google Fonts because the site loads its fonts from Google's servers.
 - Only « Les Hauts de Vevey » has a text and a gallery (from Figma). The other project pages show the hero, the Méta block and « Autres projets » until their content is written. Their `titre` (detail-page title) was written during development, as Figma only has one project page.
 - The fourth project's caption is « Attique à la montagne —— Les Diablerets »; Figma reads « Les Hauts de Vevey —— Les Diablerets », which looks like a copy-paste slip.
-- The showroom has four « Sélection » variants to choose from (see above).
 - The FR / EN switch is only visual. No English content or i18n setup exists yet.
 - The Figma file says the showroom address (Chemin du Péage 39, 1807 Blonay) still needs confirming.
 
